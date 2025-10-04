@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Flame Matchmaker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            500: '#FF6B6B',
+                            600: '#FF5252',
+                        },
+                        secondary: {
+                            500: '#4ECDC4',
+                            600: '#3DBDB4',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .flames-gradient {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+        }
+        .result-enter {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter min-h-screen bg-gray-50 flex flex-col">
+    <header class="flames-gradient py-8 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">Cosmic Flame Matchmaker</h1>
+            <p class="text-xl text-white opacity-90">Discover your relationship destiny with FLAMES 🔥</p>
+        </div>
+    </header>
+    <main class="flex-grow container mx-auto px-4 py-12 flex flex-col items-center">
+        <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="space-y-6">
+                <!-- ...existing code... -->
+<form 
+    class="space-y-6"
+    id="flames-form"
+    autocomplete="off"
+>
+    <input type="hidden" name="title" value="FLAMES Submission">
+    <div>
+        <label for="name" class="block text-lg font-medium text-gray-700 mb-2">Your Name</label>
+        <input type="text" name="name" id="your-name"
+               class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-primary-500 focus:ring-primary-500 transition duration-200"
+               placeholder="Enter your name" required>
+    </div>
+    <div>
+        <label for="message" class="block text-lg font-medium text-gray-700 mb-2">Partner's Name</label>
+        <input type="text" name="message" id="partner-name"
+               class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-primary-500 focus:ring-primary-500 transition duration-200"
+               placeholder="Enter their name" required>
+    </div>
+    <button id="calculate-btn" type="button"
+            class="w-full py-3 px-4 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-lg shadow-md hover:shadow-lg transform hover:scale-[1.02] transition duration-200">
+        Check Compatibility
+    </button>
+</form>
+<!-- ...existing code... -->
+<!-- privious code
+ <div>
+                    <label for="your-name" class="block text-lg font-medium text-gray-700 mb-2">Your Name</label>
+                    <input type="text" id="your-name" 
+                           class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-primary-500 focus:ring-primary-500 transition duration-200"
+                           placeholder="Enter your name">
+                </div>
+                <div>
+                    <label for="partner-name" class="block text-lg font-medium text-gray-700 mb-2">Partner's Name</label>
+                    <input type="text" id="partner-name" 
+                           class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-primary-500 focus:ring-primary-500 transition duration-200"
+                           placeholder="Enter their name">
+                <1/div>
+                <button id="calculate-btn" 
+                        class="w-full py-3 px-4 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-lg shadow-md hover:shadow-lg transform hover:scale-[1.02] transition duration-200">
+                    Calculate Compatibility
+                </button>
+                -->
+ 
+            </div>
+        </div>
+
+        <div id="result-container" class="hidden w-full max-w-md">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flames-gradient py-4 px-6">
+                    <h2 class="text-2xl font-bold text-white text-center">Your Result</h2>
+                </div>
+                <div class="p-6">
+                    <div id="result-content" class="text-center space-y-4">
+                        <div id="result-icon" class="text-6xl mb-4"></div>
+                        <h3 id="result-title" class="text-2xl font-bold text-gray-800"></h3>
+                        <p id="result-description" class="text-gray-600"></p>
+                        <button id="reset-btn" 
+                                class="mt-4 py-2 px-6 bg-secondary-500 hover:bg-secondary-600 text-white font-medium rounded-lg transition duration-200">
+                            Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="py-6 bg-gray-100">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>Made with ❤️ using the classic FLAMES game algorithm</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            // EmailJS integration
+            (function(){
+                emailjs.init('rgT9s55rEA4mZ-thS');
+            })();
+            const flamesForm = document.getElementById('flames-form');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultContainer = document.getElementById('result-container');
+            const resultTitle = document.getElementById('result-title');
+            const resultDescription = document.getElementById('result-description');
+            const resultIcon = document.getElementById('result-icon');
+
+            calculateBtn.addEventListener('click', function() {
+                const yourName = document.getElementById('your-name').value.trim().toLowerCase();
+                const partnerName = document.getElementById('partner-name').value.trim().toLowerCase();
+
+                if (!yourName || !partnerName) {
+                    showError("Please enter both names to calculate compatibility");
+                    return;
+                }
+
+                // Process names: remove spaces and non-alphabetic characters
+                const cleanYourName = yourName.replace(/[^a-z]/g, '');
+                const cleanPartnerName = partnerName.replace(/[^a-z]/g, '');
+
+                // Combine names and find unique letters
+                const combined = cleanYourName + cleanPartnerName;
+                const letterCount = {};
+
+                for (const char of cleanYourName) {
+                    letterCount[char] = (letterCount[char] || 0) + 1;
+                }
+
+                for (const char of cleanPartnerName) {
+                    letterCount[char] = (letterCount[char] || 0) - 1;
+                }
+
+                // Calculate the total count of unique letters
+                let totalCount = 0;
+                for (const char in letterCount) {
+                    totalCount += Math.abs(letterCount[char]);
+                }
+
+                // FLAMES algorithm
+                const flames = ['Friends', 'Love', 'Affection', 'Marriage', 'Enemy', 'Siblings'];
+                let resultIndex = 0;
+
+                if (totalCount > 0) {
+                    let currentFlames = [...flames];
+                    while (currentFlames.length > 1) {
+                        const removeIndex = (totalCount - 1) % currentFlames.length;
+                        currentFlames.splice(removeIndex, 1);
+                    }
+                    resultIndex = flames.indexOf(currentFlames[0]);
+                } else {
+                    resultIndex = 0; // Default to Friends if count is 0
+                }
+
+                // Display result
+                showResult(resultIndex, yourName, partnerName);
+
+                // Send to EmailJS
+                emailjs.sendForm('service_vivaish0929', 'template_you1g4j', flamesForm)
+                    .then(function() {
+                        flamesForm.reset();
+                        let prevMsg = document.getElementById('flames-success-msg');
+                        if (prevMsg) prevMsg.remove();
+                        let msg = document.createElement('div');
+                        msg.id = 'flames-success-msg';
+                        msg.className = 'mt-4 p-4 bg-green-100 text-green-700 rounded-lg text-center';
+                        msg.innerText = 'Thank you!';
+                        flamesForm.parentNode.insertBefore(msg, flamesForm.nextSibling);
+                    }, function(error) {
+                        alert('There was a problem submitting your form. Please try again.');
+                    });
+            });
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', resetForm);
+            }
+
+            function showResult(index, name1, name2) {
+                const results = [
+                    {
+                        title: "Friends",
+                        description: `${name1} and ${name2} are meant to be great friends!`,
+                        icon: "users",
+                        color: "text-blue-500"
+                    },
+                    {
+                        title: "Love",
+                        description: `There's a spark between ${name1} and ${name2}! Love is in the air 💘`,
+                        icon: "heart",
+                        color: "text-red-500"
+                    },
+                    {
+                        title: "Affection",
+                        description: `${name1} and ${name2} share a deep affection for each other`,
+                        icon: "smile",
+                        color: "text-pink-500"
+                    },
+                    {
+                        title: "Marriage",
+                        description: `It's a match made in heaven! ${name1} and ${name2} are perfect for marriage 💍`,
+                        icon: "home",
+                        color: "text-purple-500"
+                    },
+                    {
+                        title: "Enemy",
+                        description: `Oh no! ${name1} and ${name2} might not get along well 😬`,
+                        icon: "alert-triangle",
+                        color: "text-yellow-500"
+                    },
+                    {
+                        title: "Siblings",
+                        description: `The bond between ${name1} and ${name2} is like siblings!`,
+                        icon: "git-merge",
+                        color: "text-green-500"
+                    }
+                ];
+
+                const result = results[index];
+                resultTitle.textContent = result.title;
+                resultDescription.textContent = result.description;
+                resultIcon.className = `${result.color} mb-4`;
+                resultIcon.innerHTML = `<i data-feather="${result.icon}"></i>`;
+
+                resultContainer.classList.remove('hidden');
+                resultContainer.classList.add('result-enter');
+
+                // Scroll to result
+                setTimeout(() => {
+                    resultContainer.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+
+                feather.replace();
+            }
+
+            function showError(message) {
+                if (!document.getElementById('error-message')) {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'error-message';
+                    errorDiv.className = 'bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded';
+                    errorDiv.innerHTML = `<p class="font-medium">${message}</p>`;
+
+                    const main = document.querySelector('main');
+                    main.insertBefore(errorDiv, main.firstChild);
+
+                    setTimeout(() => {
+                        errorDiv.remove();
+                    }, 3000);
+                }
+            }
+
+            function resetForm() {
+                document.getElementById('your-name').value = '';
+                document.getElementById('partner-name').value = '';
+                resultContainer.classList.add('hidden');
+                resultContainer.classList.remove('result-enter');
+                document.getElementById('your-name').focus();
+            }
+        });
+    </script>
+</body>
+</html>
